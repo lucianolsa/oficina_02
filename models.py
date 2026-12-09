@@ -21,8 +21,11 @@ CPF_HASH_KEY = os.getenv("CPF_HASH_KEY")
 fernet = Fernet(FERNET_KEY.encode())
 CPF_HASH_KEY = CPF_HASH_KEY.encode()
 
+
+DATABASE = os.getenv('database')
+
 # create an engine to connect to the database
-engine = create_engine('sqlite:///saep_db.sqlite3', echo=False)
+engine = create_engine(DATABASE, echo=False)
 
 # create a base class for declarative class definitions
 #Base = declarative_base()

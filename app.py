@@ -75,7 +75,6 @@ def carro():
         'carros.html',
         carros=carros)
 
-
 @app.route('/carro/novo', methods=['GET', 'POST'])
 @login_required
 def carro_novo():
