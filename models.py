@@ -230,5 +230,5 @@ def criar_tabelas():
     Base.metadata.create_all(engine)
 
 if __name__ == "__main__":
-    criar_tabelas()
+    #criar_tabelas()
     print("Tabelas criadas no banco")
