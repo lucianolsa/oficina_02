@@ -25,7 +25,7 @@ CPF_HASH_KEY = CPF_HASH_KEY.encode()
 DATABASE = os.getenv('database')
 
 # create an engine to connect to the database
-engine = create_engine(DATABASE, echo=False)
+engine = create_engine(DATABASE, echo=False, connect_args=None )
 
 # create a base class for declarative class definitions
 #Base = declarative_base()
@@ -205,9 +205,6 @@ class Carro(Base):
         'Agendamento',
         back_populates='carro_agenda_join' )
 
-
-
-
 class Agendamento(Base):
     __tablename__ = 'agendamentos'
     id = Column(Integer, primary_key=True)
@@ -221,10 +218,6 @@ class Agendamento(Base):
         'Carro',
         back_populates='agendamentos_join'
     )
-
-
-
-
 
 def criar_tabelas():
     Base.metadata.create_all(engine)
