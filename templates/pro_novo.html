@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+
+{% block conteudo %}
+<h2>Proprietario FAKE</h2>
+
+<form method="POST" action="{{url_for('criar_pro')}}">
+    <label>Proprietário:</label><br>
+
+
+    <input type="text" hidden="hidden" name="pro" value="True">
+
+    <button type="submit">Cadastrar</button>
+</form>
+{% endblock %}

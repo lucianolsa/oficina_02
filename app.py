@@ -5,7 +5,7 @@ from datetime import timedelta,datetime
 from dotenv import load_dotenv
 from models import db_session, Usuario, Proprietario, Carro,Agendamento
 import os
-from gerar_usuario import criar_usuarios
+from gerar_usuario import criar_usuarios,criar_proprietarios
 
 load_dotenv()
 
@@ -376,6 +376,17 @@ def criar_adm():
 
         return redirect(url_for('login'))
     return render_template('adm_novo.html')
+
+@app.route('/criar_proprietario', methods=['GET', 'POST'])
+def criar_pro():
+    if request.method == 'POST':
+        criar_pro = request.form.get('pro')
+        if criar_pro :
+            print("criado_pro_auto")
+            criar_proprietarios()
+
+        return redirect(url_for('dashboard'))
+    return render_template('pro_novo.html')
 
 
 if __name__ == '__main__':
