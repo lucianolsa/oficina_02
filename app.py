@@ -365,14 +365,17 @@ def agendamento_novo():
 @app.route('/criar_adm', methods=['GET', 'POST'])
 def criar_adm():
     if request.method == 'POST':
-        criar_agendamento = request.form.get('adm')
-        #db_session.get(Usuario, int(user_id))
+        criar_adm = request.form.get('adm')
+
         adm_sql = select(Usuario).where(Usuario.email == "adm@email.com")
         adm = db_session.execute(adm_sql).first()
         print("sad",adm)
-        if criar_agendamento and not adm:
+        if criar_adm and not adm:
             print("criado_adm")
             criar_usuarios()
+            flash("ADM criado com sucesso!", "success")
+        else:
+            print("ADM ja existe")
 
         return redirect(url_for('login'))
     return render_template('adm_novo.html')
@@ -381,9 +384,15 @@ def criar_adm():
 def criar_pro():
     if request.method == 'POST':
         criar_pro = request.form.get('pro')
-        if criar_pro :
+        pro_sql = select(Proprietario).where(Proprietario.email == "gabriel.martins@email.com")
+        pro = db_session.execute(pro_sql).first()
+        print("pro", pro)
+        if criar_pro and not pro :
             print("criado_pro_auto")
             criar_proprietarios()
+            flash("Proprietario fake criado com sucesso!", "success")
+        else:
+            flash("Proprietario fake ja cadastrado!", "success")
 
         return redirect(url_for('dashboard'))
     return render_template('pro_novo.html')
