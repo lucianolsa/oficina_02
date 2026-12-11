@@ -5,6 +5,7 @@ from datetime import timedelta,datetime
 from dotenv import load_dotenv
 from models import db_session, Usuario, Proprietario, Carro,Agendamento
 import os
+from gerar_usuario import criar_usuarios
 
 load_dotenv()
 
@@ -360,6 +361,22 @@ def agendamento_novo():
     # se get
     carros_disponiveis = db_session.execute(select(Carro)).scalars().all()
     return render_template('agendamento_novo.html', carros=carros_disponiveis)
+
+@app.route('/criar_adm', methods=['GET', 'POST'])
+def criar_adm():
+    if request.method == 'POST':
+        criar_agendamento = request.form.get('adm')
+        #db_session.get(Usuario, int(user_id))
+        adm_sql = select(Usuario).where(Usuario.email == "adm@email.com")
+        adm = db_session.execute(adm_sql).first()
+        print("sad",adm)
+        if criar_agendamento and not adm:
+            print("criado_adm")
+            criar_usuarios()
+
+        return redirect(url_for('login'))
+    return render_template('adm_novo.html')
+
 
 if __name__ == '__main__':
     app.run(debug=True, port=5007, host='0.0.0.0')

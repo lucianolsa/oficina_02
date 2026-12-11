@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+
+{% block conteudo %}
+<h2>Cadastrar ADM</h2>
+
+<form method="POST" action="{{url_for('criar_adm')}}">
+    <label>Proprietário:</label><br>
+
+
+    <input type="text" hidden="hidden" name="adm" value="True">
+
+    <button type="submit">Cadastrar</button>
+</form>
+{% endblock %}

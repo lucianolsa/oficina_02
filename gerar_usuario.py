@@ -42,6 +42,7 @@ def criar_usuarios():
         db_session.add(admin)
         db_session.commit()
         print("criado com sucesso!!!")
+        return True
 
 def criar_proprietarios():
     for p in proprietarios:
@@ -58,5 +59,3 @@ def criar_proprietarios():
         db_session.commit()
         print("criado com sucesso!!!")
 
-criar_proprietarios()
-criar_usuarios()
